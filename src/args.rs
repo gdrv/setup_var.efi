@@ -89,7 +89,9 @@ pub struct ValueArg {
 impl ValueArg {
     pub fn validate(&self) -> Result<(), ArgsError> {
         if let ValueOperation::Write(val) = self.operation {
-            if val > (1 << (self.addr.val_size * 8)) {
+            // Only the first val_size bytes are written
+            let mut cut_off = val.to_le_bytes().into_iter().skip(self.addr.val_size);
+            if cut_off.any(|b| b != 0) {
                 Err(ArgsError::ValLargerThanSize(val, self.addr.val_size))
             } else {
                 Ok(())

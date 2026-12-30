@@ -189,7 +189,6 @@ pub struct UEFIValue(pub Vec<u8>);
 
 impl UEFIValue {
     pub fn from_usize(value: usize, val_size: usize) -> Self {
-        let value = value & ((1 << (val_size * 8)) - 1);
         Self(value.to_le_bytes()[0..val_size].to_vec())
     }
 
